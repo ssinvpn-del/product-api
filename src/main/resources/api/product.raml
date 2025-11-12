@@ -1,0 +1,89 @@
+#%RAML 1.0
+title: Product API
+version: v1
+baseUri: https://anypoint.mulesoft.com/mocking/api/v1/links/758e6db2-93ef-4cb7-8f8f-db5e79b04a19/products
+mediaType: application/json
+
+types:
+  Product:
+    type: object
+    properties:
+      productId: string
+      productName: string
+      productProvider: string
+      productDescription: string
+    example:
+      productId: "P12345"
+      productName: "Wireless Headphones"
+      productProvider: "Sony"
+      productDescription: "Noise-cancelling wireless headphones with 30 hours of battery life."
+
+/products:
+  get:
+    description: Retrieve all products
+    responses:
+      200:
+        body:
+          application/json:
+            example: 
+              [
+                {
+                  "productId": "P12345",
+                  "productName": "Wireless Headphones",
+                  "productProvider": "Sony",
+                  "productDescription": "Noise-cancelling wireless headphones with 30 hours of battery life."
+                },
+                {
+                  "productId": "P67890",
+                  "productName": "Smartphone",
+                  "productProvider": "Samsung",
+                  "productDescription": "Latest Android smartphone with AMOLED display."
+                }
+              ]
+
+  post:
+    description: Add a new product
+    body:
+      application/json:
+        type: Product
+    responses:
+      201:
+        body:
+          application/json:
+            example:
+              message: "Product created successfully."
+
+/products/{productId}:
+  uriParameters:
+    productId:
+      type: string
+      description: Unique ID of the product
+
+  get:
+    description: Retrieve product by ID
+    responses:
+      200:
+        body:
+          application/json:
+            type: Product
+
+  put:
+    description: Update an existing product
+    body:
+      application/json:
+        type: Product
+    responses:
+      200:
+        body:
+          application/json:
+            example:
+              message: "Product updated successfully."
+
+  delete:
+    description: Delete a product by ID
+    responses:
+      200:
+        body:
+          application/json:
+            example:
+              message: "Product deleted successfully."

@@ -1,0 +1,12 @@
+{
+  "minMuleVersion": "4.9.0",
+  "secureProperties": ["mule.key"],
+  "configs": ["product-api.xml"],
+  "redeploymentEnabled": true,
+  "classLoaderModelLoaderDescriptor": {
+    "id": "mule"
+  },
+  "appProperties": {
+    "env": "local"
+  }
+}
